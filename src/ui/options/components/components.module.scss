@@ -11,8 +11,8 @@
 	}
 
 	.tripleCheckboxWrapper {
-		border: var(--interactable-border);
-		border-radius: $size;
+		border: 1px solid var(--border-color);
+		border-radius: 9999px;
 		display: flex;
 		overflow: hidden;
 
@@ -21,7 +21,7 @@
 			--btn-active-color: var(--active-text);
 			--btn-active-background-color: var(--last-fm);
 			align-items: center;
-			background-color: var(--background);
+			background-color: var(--surface);
 			color: var(--btn-color);
 			cursor: pointer;
 			display: flex;
@@ -94,12 +94,14 @@
 	align-items: center;
 	background-color: var(--always-last-fm);
 	border: var(--interactable-border);
-	border-radius: 3px;
+	border-radius: 9999px;
 	color: $icon-color;
 	cursor: pointer;
 	display: flex;
-	font-size: 1.2em;
-	padding: 0.5em 1em;
+	font-size: 1em;
+	font-weight: 700;
+	padding: 0.6em 1.4em;
+	transition: background-color 0.15s ease;
 	white-space: nowrap;
 	width: min-content;
 
@@ -121,7 +123,7 @@
 	}
 
 	&:disabled {
-		background-color: var(--last-fm-bg);
+		background-color: var(--surface-muted);
 		color: var(--muted-text);
 		cursor: default;
 	}
@@ -228,9 +230,9 @@
 	}
 
 	select {
-		background-color: var(--background);
-		border: var(--interactable-border);
-		border-radius: $size;
+		background-color: var(--surface);
+		border: 1px solid var(--input-border);
+		border-radius: 8px;
 		color: var(--text);
 		display: inline-block;
 		font-size: 2 * $size;
@@ -253,9 +255,9 @@
 
 	input {
 		appearance: none;
-		background-color: var(--last-fm-bg-weak);
-		border: none;
-		border-radius: 0.5rem;
+		background-color: var(--surface);
+		border: 1px solid var(--input-border);
+		border-radius: 8px;
 		color: var(--text);
 		padding: 0.25rem 0.5rem;
 		width: 30ch;
@@ -331,7 +333,8 @@ summary {
 			height: $tick-size;
 			left: var(--checkbox-offset);
 			position: absolute;
-			top: $tick-offset;
+			top: 50%;
+			transform: translateY(-50%);
 			transition: left $animation-duration ease-in-out;
 			width: $tick-size;
 		}
@@ -392,20 +395,25 @@ summary {
 	}
 
 	.radioLabel {
-		background-color: var(--background);
-		border: var(--interactable-border);
-		border-radius: 0.5em;
-		color: var(--text);
+		background-color: var(--surface);
+		border: 2px solid var(--last-fm);
+		border-radius: 9999px;
+		color: var(--last-fm);
 		cursor: pointer;
 		display: inline-block;
-		font-size: 1.2em;
-		padding: 0.5em 1em;
+		font-size: 1em;
+		font-weight: 700;
+		padding: 0.45em 1.2em;
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease;
 	}
 
 	.radioLabel:hover,
 	input:checked + .radioLabel {
-		background-color: var(--last-fm);
-		color: var(--active-text);
+		background-color: var(--always-last-fm);
+		border-color: var(--always-last-fm);
+		color: var(--always-light);
 	}
 
 	input:focus-visible + .radioLabel {
@@ -450,23 +458,25 @@ summary {
 
 .patternWrapper {
 	$size: 0.5em;
-	border: var(--interactable-border);
-	border-radius: $size;
+	border: 1px solid var(--input-border);
+	border-radius: 9999px;
 	display: flex;
 	margin-bottom: $size;
 	overflow: hidden;
 	width: max-content;
 
 	.patternInput {
-		background-color: var(--background);
+		background-color: var(--surface);
 		border: none;
 		color: var(--text);
-		font-size: 1.2em;
+		font-size: 1em;
+		padding: 0 1em;
 	}
 
 	.button {
 		border: none;
 		border-left: var(--interactable-border);
+		border-radius: 0;
 	}
 }
 
@@ -479,9 +489,9 @@ summary {
 
 .propInput {
 	$size: 0.5em;
-	background-color: var(--background);
-	border: var(--interactable-border);
-	border-radius: $size;
+	background-color: var(--surface);
+	border: 1px solid var(--input-border);
+	border-radius: 8px;
 	color: var(--text);
 	font-size: 1em;
 	margin-left: $size;
@@ -489,7 +499,7 @@ summary {
 }
 
 .permissionsPopup {
-	background-color: var(--sidebar-bg);
+	background-color: var(--always-last-fm);
 	border-bottom: var(--interactable-border);
 	margin: 0;
 	text-align: center;
@@ -497,9 +507,10 @@ summary {
 	button {
 		background: none;
 		border: none;
-		color: var(--text);
+		color: var(--always-light);
 		cursor: pointer;
 		font-size: 1.25em;
+		font-weight: 700;
 		margin: 0;
 		padding: 1em 15vw;
 	}
@@ -612,16 +623,17 @@ summary {
 
 .scrobble {
 	align-items: center;
-	background-color: var(--last-fm-bg-weak);
-	border: var(--interactable-border);
-	border-radius: 1em;
-	box-shadow: var(--neuomorphic-small-bottom), var(--neuomorphic-small-top);
+	background-color: var(--surface);
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	box-shadow: var(--card-shadow);
 	display: flex;
 	gap: 0.5em;
 	height: 7em;
 	margin-bottom: 1em;
 	overflow: hidden;
 	padding-right: 1em;
+	transition: box-shadow 0.15s ease;
 
 	.scrobbleCheckbox {
 		border: none;
@@ -669,9 +681,11 @@ summary {
 			.scrobbleActionButton {
 				background-color: var(--always-last-fm);
 				border: var(--interactable-border);
-				border-radius: 3px;
+				border-radius: 9999px;
 				color: var(--always-light);
 				cursor: pointer;
+				font-weight: 700;
+				padding: 0.3em 0.9em;
 
 				&:hover {
 					background-color: var(--always-last-fm-hover);
@@ -698,6 +712,10 @@ summary {
 
 	&.selectingScrobble {
 		cursor: pointer;
+
+		&:hover {
+			box-shadow: var(--card-shadow-hover);
+		}
 
 		&:hover:not(:has(:checked)) {
 			background-color: var(--last-fm-bg);
@@ -762,23 +780,23 @@ summary {
 		&::-webkit-slider-runnable-track {
 			background: var(--checkbox-inactive);
 			border: var(--interactable-border);
-			border-radius: 0.5rem;
-			height: 0.5rem;
+			border-radius: 9999px;
+			height: 0.4rem;
 		}
 
 		&::-moz-range-track {
 			background: var(--checkbox-inactive);
 			border: var(--interactable-border);
-			border-radius: 0.5rem;
-			height: 0.5rem;
+			border-radius: 9999px;
+			height: 0.4rem;
 		}
 
 		&::-moz-range-thumb {
 			background-color: var(--always-last-fm);
 			border: var(--interactable-border);
-			border-radius: 0.25rem;
-			height: 1.5rem;
-			width: 1rem;
+			border-radius: 50%;
+			height: 1.2rem;
+			width: 1.2rem;
 		}
 
 		&::-webkit-slider-thumb {
@@ -786,10 +804,10 @@ summary {
 			appearance: none;
 			background-color: var(--always-last-fm);
 			border: var(--interactable-border);
-			border-radius: 0.25rem;
-			height: 1.5rem;
-			margin-top: -0.5rem;
-			width: 1rem;
+			border-radius: 50%;
+			height: 1.2rem;
+			margin-top: -0.4rem;
+			width: 1.2rem;
 		}
 
 		&:hover,
@@ -835,9 +853,9 @@ summary {
 			}
 			-moz-appearance: textfield;
 			appearance: textfield;
-			background-color: var(--background);
-			border: var(--interactable-border);
-			border-radius: 0.5em;
+			background-color: var(--surface);
+			border: 1px solid var(--input-border);
+			border-radius: 8px;
 			color: var(--text);
 			font-size: 1.2em;
 			padding: 0.25em 1.5em 0.25em 0.5em;

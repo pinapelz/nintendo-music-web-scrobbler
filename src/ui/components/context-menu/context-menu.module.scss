@@ -1,20 +1,22 @@
 @use '../util';
 
 .contextMenu {
-	background-color: var(--last-fm-bg);
+	background-color: var(--background);
+	border-top: 1px solid var(--border-color);
 	color: var(--text);
 	display: flex;
 
 	.contextMenuItem {
 		border: var(--interactable-border);
 		flex-grow: 1;
+		font-weight: 700;
 		padding: 0.5em 0;
 		position: relative;
 
 		@supports #{util.$mobile-supports} {
 			&.activeDialogButton {
-				background-color: var(--always-last-fm-hover);
-				color: var(--active-text);
+				background-color: var(--always-last-fm);
+				color: var(--always-light);
 			}
 		}
 
@@ -64,8 +66,8 @@
 
 		@supports not (#{util.$mobile-supports}) {
 			&:hover {
-				background-color: var(--always-last-fm-hover);
-				color: var(--active-text);
+				background-color: var(--always-last-fm);
+				color: var(--always-light);
 			}
 		}
 	}
@@ -74,7 +76,8 @@
 .contextMenuDialog {
 	animation: 0s ease-in-out forwards hide;
 	background-color: var(--context-bg);
-	border-radius: 0.5em;
+	border-radius: 12px;
+	box-shadow: var(--card-shadow-hover);
 	color: var(--text);
 	display: flex;
 	flex-direction: column;
@@ -117,7 +120,7 @@
 		padding: 1em;
 
 		&:not(:last-child) {
-			border-bottom: 1px solid var(--last-fm);
+			border-bottom: 1px solid var(--border-color);
 		}
 	}
 }

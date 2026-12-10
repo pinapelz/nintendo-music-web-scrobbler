@@ -14,7 +14,7 @@ export default function ContactComponent() {
 			<h1>{t('contactTitle')}</h1>
 			<ul class={`${styles.contactList} ${styles.optionList}`}>
 				<a
-					href="https://github.com/web-scrobbler/web-scrobbler/issues"
+					href="https://github.com/pinapelz/web-scrobbler/issues"
 					target="_blank"
 					rel="noopener noreferrer"
 				>
@@ -37,26 +37,6 @@ export default function ContactComponent() {
 						/>
 						<span class={styles.desc}>
 							{t('contactGitHubDesc')}
-						</span>
-					</li>
-				</a>
-				<a
-					href="https://twitter.com/web_scrobbler"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<li
-						class={`${styles.contactEntry} ${styles.contactTwitter}`}
-					>
-						<img
-							src={twitterBird as string}
-							alt=""
-							width={32}
-							height={32}
-						/>
-						<span class={styles.brandText}>Twitter</span>
-						<span class={styles.desc}>
-							{t('contactTwitterDesc')}
 						</span>
 					</li>
 				</a>
