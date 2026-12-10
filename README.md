@@ -15,6 +15,8 @@ ListenBrainz organizes the tracks differently, and has a non-genric artist field
 
 Hopefully one day Nintendo decides to actually add the missing information to we don't need to put up with this shenanigans.
 
+> Note: The infobox in the extension will always show `Nintendo Co., Ltd.`, ListenBrainz will receive the right data though.
+
 ## Supported Services
 
 -   [Last.fm][LastFm]
