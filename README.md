@@ -3,22 +3,17 @@
 <p>
 	<img width="128" src="./src/icons/main/universal.svg"/>
 </p>
-<h1>Web Scrobbler</h1>
-
-[![Chrome Web Store][WebStoreBadge]][WebStore]
-[![Addons.mozilla.org][AmoBadge]][Amo]
-[![iTunes App Store][AppleStoreBadge]][AppleStore]
-[![Microsoft Edge Addons][EdgeBadge]][Edge]
-
-[![Discord][DiscordBadge]][Discord]
-[![Test status][GitHubActionsBadge]][GitHubActions]
-[![Codacy Badge][CodacyBadge]][Codacy]
-[![Codacy Coverage Badge][CodacyCoverageBadge]][Codacy]
-[![Crowdin Badge][CrowdinBadge]][Crowdin]
-
+<h1>Nintendo Music Web Scrobbler</h1>
 </div>
 
-Web Scrobbler helps online music listeners to scrobble their playback history.
+Nintendo Music Web Scrobbler is a fork of [Web Scrobbler](https://github.com/web-scrobbler/web-scrobbler) that only scrobbles from Nintendo Music.
+
+## How does it handle the missing artist field?
+This fork sends the artist field as `Nintendo Co., Ltd.` for Last.fm and Libre.fm as this is how they expect it ([reference](https://github.com/kawaiiDango/pano-scrobbler/issues/508#issuecomment-2449505340)). Pleroma and Maloja both also get the artist field set as `Nintendo Co., Ltd.`
+
+ListenBrainz organizes the tracks differently, and has a non-genric artist field for tracks. To handle this, a lookup is first done on MusicBrainz to fetch the correct track information that ListenBrainz expects. If a match cannot be found then `Nintendo Co., Ltd.` is set as the fallback, users will then have to manually edit their scrobbled on the ListenBrainz site.
+
+Hopefully one day Nintendo decides to actually add the missing information to we don't need to put up with this shenanigans.
 
 ## Supported Services
 
@@ -30,33 +25,7 @@ Web Scrobbler helps online music listeners to scrobble their playback history.
 
 ## Installation
 
-The extension can be either downloaded from stores, or installed as an [unpacked extension][DocsUnpacked].
-
-### Chrome Web Store
-
-It can be installed directly from the [Chrome Web Store][WebStore] for Chrome users.
-
-Opera users can install the extension from Chrome Web Store using the
-[Download Chrome Extension][DownloadChromeExt] addon for Opera.
-
-### Addons.mozilla.org
-
-For those who prefer Firefox, the extension is available on [Addons.mozilla.org][Amo].
-
-### Safari
-
-The extension is also available in the [Apple Store][AppleStore].
-
-
-### Microsoft Edge Add-ons
-
-The extension is also available on the [Microsoft Edge Add-ons][Edge].
-
-### Install from source code
-
-To install the extension from sources or zip file, read
-[this page][WikiUnpacked] if you're on Chrome, or [this one][WikiTempAddon]
-if you use Firefox.
+The extension can only be installed as an [unpacked extension][DocsUnpacked].
 
 ## Development
 
@@ -80,21 +49,6 @@ The built extension is available in `build` directory. You can install it as an
 unpacked extension from this directory.
 
 The detailed build instruction is available [here][BuildInstructions].
-
-### Develop connectors
-
-Check the [wiki page][WikiDev] to understand development of connectors. Please
-also read our [contribution guidelines][Contributing].
-
-### Translations
-
-Follow the [Translation wiki][Translations] for details.
-
-## Media
-
-Follow [@web_scrobbler][Twitter] on Twitter to receive the latest news and updates.
-
-Join the [Discord channel][Discord] to discuss the extension.
 
 ## Privacy Policy
 

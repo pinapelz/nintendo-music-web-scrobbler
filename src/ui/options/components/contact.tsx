@@ -1,6 +1,5 @@
 import browser from 'webextension-polyfill';
 import githubIcon from './icons/github-mark.svg';
-import twitterBird from './icons/twitter-logo.svg';
 import { LockOutlined } from '@/ui/components/icons';
 import { t } from '@/util/i18n';
 import styles from './components.module.scss';
