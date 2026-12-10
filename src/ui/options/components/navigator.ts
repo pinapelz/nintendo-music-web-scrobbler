@@ -11,14 +11,11 @@ import {
 	ToggleOnOutlined,
 	ToggleOffOutlined,
 	TimerOutlined,
-	FavoriteOutlined,
 	PersonOutlined,
 	PersonOffOutlined,
 	QueueMusicOutlined,
 } from '@/ui/components/icons';
 
-import InfoComponent from '@/ui/options/components/info';
-import ShowSomeLove from '@/ui/options/components/show-some-love';
 import FAQ from '@/ui/options/components/faq';
 import ContactComponent from '@/ui/options/components/contact';
 import OptionsComponent from '@/ui/options/components/options/options';
@@ -141,35 +138,16 @@ export const faqItem: NavigatorNavigationButton = {
 	element: FAQ,
 };
 
-export const aboutItem: NavigatorNavigationButton = {
-	namei18n: 'optionsAbout',
-	icon: InfoOutlined,
-	element: InfoComponent,
-};
-
 export const aboutGroup: NavigatorButtonGroup = {
 	namei18n: 'optionsAbout',
 	icon: InfoOutlined,
-	group: [contactItem, faqItem, aboutItem],
-};
-
-export const showSomeLoveItem: NavigatorNavigationButton = {
-	namei18n: 'showSomeLoveTitle',
-	icon: FavoriteOutlined,
-	element: ShowSomeLove,
+	group: [contactItem, faqItem],
 };
 
 /**
  * All the different options pages, their sidebar labels, and icons.
  */
-export const settings: Navigator = [
-	accountItem,
-	optionsGroup,
-	aboutGroup,
-	// #v-ifdef !VITE_SAFARI
-	showSomeLoveItem,
-	// #v-endif
-];
+export const settings: Navigator = [accountItem, optionsGroup, aboutGroup];
 
 async function getToggleNavigators(): Promise<NavigatorActionButton[]> {
 	const tab = await getCurrentTab();
