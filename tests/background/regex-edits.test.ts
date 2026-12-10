@@ -10,7 +10,6 @@ import savedEdits from '@/core/storage/saved-edits';
 import type { State } from '@/core/types';
 import type { RegexEdit } from '@/util/regex';
 import { getProcessedFields, getProcessedFieldsNoRegex } from '@/util/regex';
-import { getConnectorById } from '@/util/util-connector';
 import { randomBytes } from 'crypto';
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -528,4 +527,10 @@ const processedPartialFuminnikkiSong: State = {
 	albumArtist: '',
 };
 
-const youtubeConnector = getConnectorById('youtube')!;
+// carried over from original repo just for the sake of tests
+const youtubeConnector = {
+	label: 'YouTube',
+	matches: ['*://www.youtube.com/*', '*://m.youtube.com/*'],
+	js: 'youtube.js',
+	id: 'youtube',
+};

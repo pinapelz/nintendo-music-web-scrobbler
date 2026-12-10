@@ -7,9 +7,9 @@ import { releaseTarget } from './scripts/util';
  */
 export const common: Manifest.WebExtensionManifest = {
 	manifest_version: 3,
-	name: 'Web Scrobbler',
+	name: 'Nintendo Music Web-Scrobbler',
 	default_locale: 'en',
-	description: '__MSG_extDescription__',
+	description: 'Web Scrobbler fork that only scrobbles Nintendo Music.',
 	version: pkg.version,
 
 	permissions: ['storage', 'contextMenus', 'notifications', 'scripting'],
@@ -95,7 +95,7 @@ export const firefoxManifest: Manifest.WebExtensionManifest = {
 
 	browser_specific_settings: {
 		gecko: {
-			id: '{799c0914-748b-41df-a25c-22d008f9e83f}',
+			id: '{8f2b3b8d-d049-441c-83a4-af1861ff7d1d}',
 			data_collection_permissions: {
 				required: ['browsingActivity', 'websiteContent'],
 			},
