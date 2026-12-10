@@ -13,6 +13,8 @@ import type {
 	MetadataLookup,
 } from './listenbrainz.types';
 import { sendContentMessage } from '@/util/communication';
+import type { MbTrackMatch } from './nintendo-music-mb';
+import { lookupSong } from './nintendo-music-mb';
 
 /**
  * Module for all communication with LB
@@ -159,7 +161,7 @@ export default class ListenBrainzScrobbler extends BaseScrobbler<'ListenBrainz'>
 	/** @override */
 	async sendNowPlaying(song: BaseSong): Promise<ServiceCallResult> {
 		const { sessionID } = await this.getSession();
-		const trackMeta = this.makeTrackMetadata(song);
+		const trackMeta = this.makeTrackMetadata(song, await lookupSong(song));
 
 		const params = {
 			listen_type: 'playing_now',
@@ -189,11 +191,13 @@ export default class ListenBrainzScrobbler extends BaseScrobbler<'ListenBrainz'>
 	): Promise<ServiceCallResult[]> {
 		const { sessionID } = await this.getSession();
 
+		const batch = songs.slice(0, 50);
+		const matches = await Promise.all(batch.map(lookupSong));
 		const params = {
 			listen_type: currentlyPlaying ? 'single' : 'import',
-			payload: songs.slice(0, 50).map((song) => ({
+			payload: batch.map((song, i) => ({
 				listened_at: song.metadata.startTimestamp,
-				track_metadata: this.makeTrackMetadata(song),
+				track_metadata: this.makeTrackMetadata(song, matches[i]),
 			})),
 		} as ListenBrainzParams;
 		const res = await this.sendScrobbleRequest(params, sessionID);
@@ -219,15 +223,24 @@ export default class ListenBrainzScrobbler extends BaseScrobbler<'ListenBrainz'>
 
 		let lookupResult: MetadataLookup = {};
 
-		try {
-			lookupResult = await this.listenBrainzApi<MetadataLookup>(
-				'GET',
-				`${baseUrl}/metadata/lookup?${lookupRequestParams.toString()}`,
-				null,
-				null,
-			);
-		} catch {
-			// ignore error
+		// use MusicBrainz match if available
+		const mbMatch = await lookupSong(song);
+		if (mbMatch) {
+			lookupResult = { recording_mbid: mbMatch.recordingMbid };
+		}
+
+		// original lookup method
+		if (!lookupResult.recording_mbid) {
+			try {
+				lookupResult = await this.listenBrainzApi<MetadataLookup>(
+					'GET',
+					`${baseUrl}/metadata/lookup?${lookupRequestParams.toString()}`,
+					null,
+					null,
+				);
+			} catch {
+				// ignore error
+			}
 		}
 
 		this.debugLog(
@@ -396,12 +409,16 @@ export default class ListenBrainzScrobbler extends BaseScrobbler<'ListenBrainz'>
 		return ServiceCallResult.RESULT_OK;
 	}
 
-	private makeTrackMetadata(song: BaseSong): ListenBrainzTrackMeta {
+	private makeTrackMetadata(
+		song: BaseSong,
+		mbMatch: MbTrackMatch | null = null,
+	): ListenBrainzTrackMeta {
 		const trackMeta: ListenBrainzTrackMeta = {
-			artist_name: song.getArtist() ?? '',
+			// should never be empty-str, because connector defaults to Nintendo Co., Ltd
+			artist_name: mbMatch?.artistCredit ?? song.getArtist() ?? '',
 			track_name: song.getTrack() ?? '',
 			additional_info: {
-				submission_client: 'Web Scrobbler',
+				submission_client: 'Nintendo Music Web Scrobbler',
 				submission_client_version: getExtensionVersion(),
 				music_service_name: song.metadata.label,
 			},
@@ -429,6 +446,17 @@ export default class ListenBrainzScrobbler extends BaseScrobbler<'ListenBrainz'>
 		const duration = song.getDuration();
 		if (duration) {
 			trackMeta.additional_info.duration = duration;
+		}
+
+		// Nintendo Music: link the listen to the MusicBrainz recording.
+		if (mbMatch) {
+			trackMeta.additional_info.recording_mbid = mbMatch.recordingMbid;
+			trackMeta.additional_info.release_mbid = mbMatch.releaseMbid;
+			trackMeta.additional_info.artist_mbids = mbMatch.artistMbids;
+			if (mbMatch.releaseGroupMbid) {
+				trackMeta.additional_info.release_group_mbid =
+					mbMatch.releaseGroupMbid;
+			}
 		}
 
 		return trackMeta;

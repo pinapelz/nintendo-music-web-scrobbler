@@ -2,7 +2,7 @@ export interface ListenBrainzTrackMeta {
 	artist_name: string;
 	track_name: string;
 	additional_info: {
-		submission_client: 'Web Scrobbler';
+		submission_client: 'Nintendo Music Web Scrobbler';
 		submission_client_version: string;
 		music_service_name: string;
 
@@ -10,6 +10,11 @@ export interface ListenBrainzTrackMeta {
 		release_artist_name?: string;
 		spotify_id?: string;
 		duration?: number;
+
+		recording_mbid?: string;
+		release_mbid?: string;
+		release_group_mbid?: string;
+		artist_mbids?: string[];
 	};
 
 	release_name?: string;
