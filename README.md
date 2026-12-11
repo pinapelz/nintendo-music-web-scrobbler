@@ -27,7 +27,11 @@ Hopefully one day Nintendo decides to actually add the missing information to we
 
 ## Installation
 
-The extension can only be installed as an [unpacked extension][DocsUnpacked].
+The extension can only be installed as an **unpacked extension**. You can find pre-built versions for Chrome and Firefox in the [Releases](https://github.com/pinapelz/nintendo-music-web-scrobbler/releases/latest) tab.
+
+For Chrome download the .zip file and then follow the instructions [here](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) on how to load an unpacked extension (load using the "chorme" folder in the zip).
+
+For Firefox download the .xpi file and navigate to `about:addons` in your search bar. Then select the cog icon and `Install Add-on From File`
 
 ## Development
 
