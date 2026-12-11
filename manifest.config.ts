@@ -96,6 +96,8 @@ export const firefoxManifest: Manifest.WebExtensionManifest = {
 	browser_specific_settings: {
 		gecko: {
 			id: '{8f2b3b8d-d049-441c-83a4-af1861ff7d1d}',
+			update_url:
+				'https://raw.githubusercontent.com/pinapelz/web-scrobbler/refs/heads/master/firefox-updates.json',
 			data_collection_permissions: {
 				required: ['browsingActivity', 'websiteContent'],
 			},

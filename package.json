@@ -1,9 +1,10 @@
 {
-  "name": "web-scrobbler",
-  "version": "3.24.0",
-  "author": "David Šabata <posta@davidsabata.cz>",
+  "name": "nintendo-music-web-scrobbler",
+  "version": "1.0.0",
+  "author": "Pinapelz <yukais@pinapelz.com>",
   "contributors": [
-    "@mountainash (https://mountainash.id.au/)"
+    "@mountainash (https://mountainash.id.au/)",
+    "David Šabata <posta@davidsabata.cz>"
   ],
   "description": "Scrobble music all around the web!",
   "private": true,
