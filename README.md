@@ -17,6 +17,12 @@ Hopefully one day Nintendo decides to actually add the missing information to we
 
 > Note: The infobox in the extension will always show `Nintendo Co., Ltd.`, ListenBrainz will receive the right data though.
 
+| Service | Artist field |
+| --- | --- |
+| Last.fm, Libre.fm, Maloja, Pleroma | `Nintendo Co., Ltd.` <br> <img width="724" height="49" alt="image" src="https://github.com/user-attachments/assets/38897ec6-255b-4dfb-bfd0-6acddcce3211" /> |
+| ListenBrainz | Looks up the track on MusicBrainz. Falls back to `Nintendo Co., Ltd.` if no match is found <br> <img width="944" height="87" alt="image" src="https://github.com/user-attachments/assets/f9ec898d-a25e-499d-bb16-5edf5d81531b" /> |
+
+
 ## Supported Services
 
 -   [Last.fm][LastFm]
