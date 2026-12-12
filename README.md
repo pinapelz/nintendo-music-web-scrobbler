@@ -6,7 +6,7 @@
 <h1>Nintendo Music Web Scrobbler</h1>
 </div>
 
-Nintendo Music Web Scrobbler is a fork of [Web Scrobbler](https://github.com/web-scrobbler/web-scrobbler) that only scrobbles from Nintendo Music.
+Nintendo Music Web Scrobbler is a fork of [Web Scrobbler](https://github.com/web-scrobbler/web-scrobbler) that only scrobbles from Nintendo Music. This is effectively the original Web Scrobbler but with all connectors removed and some minor UI adjustments, it can be installed along side the original project.
 
 ## How does it handle the missing artist field?
 This fork sends the artist field as `Nintendo Co., Ltd.` for Last.fm and Libre.fm as this is how they expect it ([reference](https://github.com/kawaiiDango/pano-scrobbler/issues/508#issuecomment-2449505340)). Pleroma and Maloja both also get the artist field set as `Nintendo Co., Ltd.`
